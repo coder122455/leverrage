@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Democratize Fashion — Look & Feel Good</title>
+  <meta name="description" content="Leveraging technology to democratize fashion and lifestyle — curated looks, inclusive sizing, smart recommendations.">
+  <style>
+    /* Reset & base */
+    :root{--accent:#ff6b6b;--muted:#6b7280;--bg:#0f1724;--card:#0b1220;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#071028 0%, #0b1220 100%);color:#e6eef8}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(11,17,32,0.6), rgba(11,17,32,0.35));border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9068);display:flex;align-items:center;justify-content:center;font-weight:800;color:#08101b}
+    nav ul{display:flex;gap:18px;list-style:none;align-items:center}
+    nav li{font-size:0.95rem;color:var(--muted)}
+    .cta{background:linear-gradient(90deg,var(--accent),#ff9068);padding:10px 14px;border-radius:10px;color:#08101b;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:2.1rem;line-height:1.05;margin-bottom:12px}
+    .hero p{color:var(--muted);margin-bottom:18px}
+    .search{display:flex;gap:10px}
+    .search input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .search button{padding:12px 14px;border-radius:10px;border:none;background:var(--accent);font-weight:700;color:#08101b}
+
+    /* Card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .stats{display:flex;gap:14px;justify-content:space-between;color:var(--muted);font-size:0.95rem}
+
+    /* Lookbook grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .tile{position:relative;border-radius:12px;overflow:hidden;height:160px;display:flex;align-items:flex-end}
+    .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.9)}
+    .tile .meta{position:relative;padding:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.45));width:100%}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+    .feature{padding:20px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin-bottom:8px}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    /* About + Contact */
+    .two-col{display:grid;grid-template-columns:1fr 380px;gap:20px;margin-bottom:40px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px}
+    .primary{background:linear-gradient(90deg,var(--accent),#ff9068);border:none;padding:12px;border-radius:10px;font-weight:700;color:#08101b}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:20px 0;color:var(--muted);font-size:0.9rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .features{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      nav ul{display:none}
+      .container{padding:18px}
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">DF</div>
+        <div>
+          <div style="font-size:1rem">Democratize Fashion</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Technology for style & confidence</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li>Home</li>
+          <li>Lookbook</li>
+          <li>Technology</li>
+          <li>About</li>
+        </ul>
+      </nav>
+      <a class="cta" href="#contact">Get Started</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Leverage technology to democratize fashion — for every body and budget.</h1>
+        <p class="muted">Smart recommendations, inclusive sizing, virtual try-ons, and curated lookbooks — all designed to help people look and feel good every day.</p>
+
+        <div class="card">
+          <div class="search" role="search">
+            <input aria-label="Search looks or styles" placeholder="Search: e.g. summer linen, plus-size workwear, affordable sneakers">
+            <button>Explore</button>
+          </div>
+
+          <div class="stats" style="margin-top:14px">
+            <div><strong>10k+</strong><div class="muted">Looks created</div></div>
+            <div><strong>500+</strong><div class="muted">Inclusive brands</div></div>
+            <div><strong>99%</strong><div class="muted">Satisfaction</div></div>
+          </div>
+
+          <div class="grid" style="margin-top:14px">
+            <div class="tile"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="look"><div class="meta"><strong>Casual Comfort</strong><div class="muted">Linen set • ₹1,299</div></div></div>
+            <div class="tile"><img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd53?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="look"><div class="meta"><strong>Street Smart</strong><div class="muted">Layered urban look</div></div></div>
+            <div class="tile"><img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="look"><div class="meta"><strong>Office Ready</strong><div class="muted">Tailored minimal</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-bottom:8px">Personalized Style Engine</h3>
+          <p class="muted">Upload preferences or take a quick quiz. Our tech suggests fits, colors, and sizes tailored to you.</p>
+
+          <div style="margin-top:14px">
+            <strong>How it helps</strong>
+            <ul class="muted" style="margin-top:8px;line-height:1.6">
+              <li>Fit-first recommendations</li>
+              <li>Budget-aware collections</li>
+              <li>Virtual try-on previews</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h4 style="margin-bottom:8px">Featured Brand: Inclusive Co.</h4>
+          <p class="muted">Sized S — 6XL, affordable basics with sustainable fabrics.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:10px">Core Features</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>Inclusive Sizing</h3>
+          <p class="muted">Advanced size mapping from brands and user feedback — find the size that fits across labels.</p>
+        </div>
+        <div class="feature">
+          <h3>Smart Recommendations</h3>
+          <p class="muted">AI that understands style, season, and budget to surface pieces you'll love.</p>
+        </div>
+        <div class="feature">
+          <h3>Try-On & AR</h3>
+          <p class="muted">Virtual previews to reduce returns and boost confidence.</p>
+      </div>
+    </section>
+
+    <section style="margin-top:28px">
+      <div class="two-col">
+        <div>
+          <h2>Lookbook</h2>
+          <p class="muted">Curated collections from creators and everyday people. Upload your outfit to inspire others.</p>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="tile"><img src="https://images.unsplash.com/photo-1520975912911-3b7130594b14?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="look"><div class="meta"><strong>Evening Elegance</strong><div class="muted">Party-ready looks</div></div></div>
+            <div class="tile"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=5" alt="look"><div class="meta"><strong>Bright & Playful</strong><div class="muted">Weekend colors</div></div></div>
+            <div class="tile"><img src="https://images.unsplash.com/photo-1495121605193-b116b5b09a6d?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=6" alt="look"><div class="meta"><strong>Workday Minimal</strong><div class="muted">Sleek neutrals</div></div></div>
+          </div>
+        </div>
+
+        <aside id="contact">
+          <div class="card">
+            <h3>Get in Touch</h3>
+            <p class="muted">Questions, brand partnerships, or to become a creator.</p>
+            <form>
+              <input placeholder="Your name" required>
+              <input placeholder="Email or phone" required>
+              <select>
+                <option>I'm a customer</option>
+                <option>Brand / Retailer</option>
+                <option>Creator</option>
+              </select>
+              <textarea placeholder="Message"></textarea>
+              <button class="primary">Send Message</button>
+            </form>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="card">
+            <h4>Join our newsletter</h4>
+            <p class="muted">Weekly tips, deals, and community stories.</p>
+            <form style="margin-top:10px"><input placeholder="Email address"><button class="primary" style="margin-top:10px">Subscribe</button></form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>&copy; 2025 Democratize Fashion — All rights reserved</div>
+      <div class="muted">Built with ❤️ for inclusive style</div>
+    </div>
+  </footer>
+</body>
+</html>
